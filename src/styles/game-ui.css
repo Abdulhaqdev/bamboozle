@@ -1,0 +1,334 @@
+/* Game page: team scoreboard + question cards */
+
+.game-page {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  box-sizing: border-box;
+}
+
+.team-scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.team-scoreboard__card {
+  flex: 1 1 8.5rem;
+  min-width: min(100%, 10rem);
+  max-width: 16rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    145deg,
+    var(--accent-bg) 0%,
+    color-mix(in srgb, var(--bg) 92%, var(--accent-bg)) 100%
+  );
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.team-scoreboard__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-h);
+  letter-spacing: -0.02em;
+}
+
+.team-scoreboard__score {
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.questions-board {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.questions-board__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+  width: 100%;
+}
+
+/* Aniq 4 ustun × 4 qator (16 ta karta), sal kattaroq */
+.questions-board__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: clamp(0.65rem, 2.5vw, 1.15rem);
+  width: min(100%, 34rem);
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.question-card {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.5rem, 2vw, 1rem);
+  min-height: 0;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    160deg,
+    var(--accent-bg) 0%,
+    color-mix(in srgb, var(--bg) 88%, var(--accent-bg)) 100%
+  );
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--border) 80%, transparent);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+.question-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .question-card:hover:not(:disabled) {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+}
+
+.question-card:disabled,
+.question-card--used {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  filter: grayscale(0.35);
+}
+
+.team-scoreboard__card--active {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.team-scoreboard__badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  opacity: 0.95;
+}
+
+.question-card__number {
+  font-family: var(--mono);
+  font-size: clamp(1.65rem, 7.5vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* Question detail modal */
+.question-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--text-h) 45%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-sizing: border-box;
+}
+
+.question-modal {
+  position: relative;
+  width: min(100%, 28rem);
+  max-height: min(85vh, 32rem);
+  overflow: auto;
+  padding: 1.5rem 1.5rem 1.35rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: start;
+}
+
+.question-modal__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--text-h);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.question-modal__close:hover {
+  background: var(--accent-bg);
+}
+
+.question-modal__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.question-modal__meta {
+  margin: 0 2.5rem 0.35rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.question-modal__turn {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.question-modal__question {
+  font-size: clamp(1.125rem, 3.5vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-h);
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.question-modal__answer {
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
+}
+
+.question-modal__answer-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text);
+  opacity: 0.8;
+  margin-bottom: 0.35rem;
+}
+
+.question-modal__answer-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.question-modal__actions {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.question-modal__row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.question-modal__btn {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease;
+}
+
+.question-modal__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.question-modal__btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.question-modal__btn--primary {
+  width: 100%;
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .question-modal__btn--primary {
+    color: #16171d;
+  }
+}
+
+.question-modal__btn--primary:hover {
+  filter: brightness(1.08);
+}
+
+.question-modal__btn--danger {
+  background: color-mix(in srgb, #dc2626 12%, var(--bg));
+  border-color: color-mix(in srgb, #dc2626 45%, var(--border));
+  color: color-mix(in srgb, #dc2626 95%, var(--text-h));
+}
+
+.question-modal__btn--danger:hover {
+  background: color-mix(in srgb, #dc2626 22%, var(--bg));
+}
+
+.question-modal__btn--success {
+  background: color-mix(in srgb, #16a34a 14%, var(--bg));
+  border-color: color-mix(in srgb, #16a34a 50%, var(--border));
+  color: color-mix(in srgb, #16a34a 90%, var(--text-h));
+}
+
+.question-modal__btn--success:hover {
+  background: color-mix(in srgb, #16a34a 24%, var(--bg));
+}
